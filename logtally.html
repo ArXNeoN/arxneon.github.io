@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logtally | Mert K.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <header class="panel"><a class="brand" href="./"><span class="mark" aria-hidden="true">&gt;_</span> MERT K.</a><a href="./">Back to portfolio</a></header>
+  <main class="log-desk window">
+    <div class="titlebar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>~/projects/logtally</span></div>
+    <div class="log-content">
+      <h1>Logtally<span>.</span></h1>
+      <p>Paste JSON Lines HTTP logs or run the included sample. The demo processes data locally using the same analyzer as the CLI.</p>
+      <a class="doc" href="https://github.com/ArXNeoN/logtally#readme">CLI usage and input format</a>
+      <form id="analyze-form">
+        <label for="logs">Log lines</label>
+        <textarea id="logs" name="logs" rows="8" maxlength="1000000" spellcheck="false" required></textarea>
+        <div class="log-controls">
+          <label>Minimum HTTP status <input id="status-filter" type="number" value="100" min="100" max="599" required></label>
+          <label>Routes to show <input id="route-limit" type="number" value="5" min="1" max="100" required></label>
+          <button class="primary" type="submit">Analyze</button>
+          <button type="button" id="load-sample">Load sample</button>
+        </div>
+      </form>
+      <pre id="result" aria-live="polite">Load the sample or paste logs to start.</pre>
+    </div>
+  </main>
+</body>
+</html>

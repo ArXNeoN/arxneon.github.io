@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV Desk | Mert K.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="csv.css">
+  <script type="module" src="csv.js"></script>
+</head>
+<body>
+  <header class="panel"><a class="brand" href="./"><span class="mark" aria-hidden="true">&gt;_</span> MERT K.</a><a href="./">Back to portfolio</a></header>
+  <main class="desk window">
+    <div class="titlebar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>~/projects/csv-desk</span></div>
+    <div class="desk-content">
+      <h1>CSV Desk<span>.</span></h1>
+      <p>Trim extra spaces, remove blank and duplicate rows, and download the cleaned file. Your data stays in this browser.</p>
+      <div class="controls"><label for="file">Upload a CSV <input type="file" id="file" accept=".csv,text/csv"></label><button id="sample" type="button">Load example</button></div>
+      <label class="input-label" for="input">CSV input</label>
+      <textarea id="input" rows="7" spellcheck="false" placeholder="name,email,city"></textarea>
+      <div class="actions"><button class="primary" id="clean" type="button">Clean &amp; preview</button><button id="download" type="button" disabled>Download CSV</button></div>
+      <p id="status" role="status"></p>
+      <div id="preview" class="preview" aria-label="Cleaned CSV preview"></div>
+    </div>
+  </main>
+</body>
+</html>

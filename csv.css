@@ -1,0 +1,16 @@
+.desk { max-width: 880px; margin: clamp(16px, 4vw, 48px) auto; width: calc(100% - 32px); }
+.desk-content { padding: clamp(16px, 4vw, 40px); }
+.desk h1 { font-size: clamp(3rem, 8vw, 5.5rem); margin: 0 0 18px; }
+.desk p { color: var(--muted); line-height: 1.5; }
+.controls, .actions { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.controls label, .input-label { display: grid; gap: 6px; font-weight: 600; }
+.input-label { margin-top: 18px; }
+.controls input, textarea { font: .9rem var(--mono); max-width: 100%; }
+textarea { width: 100%; display: block; background: #100e1b; color: var(--text); border: 1px solid var(--line); padding: 12px; border-radius: 8px; margin: 6px 0 12px; resize: vertical; }
+.desk button { border: 1px solid var(--line); border-radius: 7px; padding: 7px 12px; background: #29243c; min-height: 38px; }
+.desk button.primary { background: var(--accent); }
+.desk button:disabled { opacity: .55; cursor: default; }
+.preview { overflow: auto; }
+table { border-collapse: collapse; width: 100%; font: .86rem var(--mono); }
+th, td { text-align: left; padding: 8px; border: 1px solid var(--line); white-space: pre-wrap; }
+th { background: #262037; color: var(--green); }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An English-language birthday invitation concept for Emily Parker.">
+  <meta name="theme-color" content="#fff5df">
+  <title>Emily Parker’s 30th Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="birthday.css">
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="wordmark" href="#" aria-label="Emily Parker, back to top">EP<span aria-hidden="true">✦</span></a>
+    <nav aria-label="Invitation">
+      <a href="#details">Details</a>
+      <a class="nav-rsvp" href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">Emily Parker’s birthday</p>
+        <h1 id="title">Emily<br>turns <em>30!</em></h1>
+        <p class="intro">Your text here</p>
+        <a class="button button-primary" href="#rsvp">RSVP</a>
+        <span class="hero-spark" aria-hidden="true">✦</span>
+      </div>
+      <div class="photo-wrap">
+        <span class="photo-spark" aria-hidden="true">✳</span>
+        <figure class="photo">
+          <img src="birthday.webp" width="1122" height="1402"
+            alt="Emily laughing beside a pink birthday cake at a backyard party">
+        </figure>
+      </div>
+    </section>
+
+    <section id="details" class="details" aria-labelledby="details-heading">
+      <h2 id="details-heading">Party details</h2>
+      <dl>
+        <div><dt>When</dt><dd><time datetime="2027-04-17">Saturday, April 17, 2027</time></dd></div>
+        <div><dt>Time</dt><dd><time datetime="18:00">6:00 PM</time> CT</dd></div>
+        <div><dt>Where</dt><dd>Juniper House <span>Austin, TX</span></dd></div>
+      </dl>
+    </section>
+
+    <section id="rsvp" class="response" aria-labelledby="rsvp-heading">
+      <div>
+        <h2 id="rsvp-heading">RSVP</h2>
+        <p>Your text here</p>
+      </div>
+      <div class="response-control">
+        <div class="choices" role="group" aria-label="Preview an RSVP response">
+          <button type="button" aria-pressed="false" data-response="yes">I’ll be there</button>
+          <button type="button" aria-pressed="false" data-response="no">Can’t make it</button>
+        </div>
+        <p id="rsvp-status" role="status">Demo only. No response is sent.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">Concept demo · Fictional event</footer>
+  <script src="birthday.js"></script>
+</body>
+</html>

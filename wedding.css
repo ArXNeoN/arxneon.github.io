@@ -1,0 +1,815 @@
+/* ==========================================================================
+   Defne & Mert — Bahçe Düğünü Davetiyesi (Konsept Demo)
+   Renk Paleti (Canva Websites yeniden kurulumu için hazır):
+     - Fildişi Zemin (Ana):        #F7F3EA
+     - Sıcak Keten Zemin (Bölüm):  #EFE9DC
+     - Kart Yüzeyi (Açık Fildişi): #FCF9F2
+     - Koyu Zeytin Metin (Ana):    #2B3522
+     - Orta Zeytin Metin (İkincil):#505D44
+     - Zeytin Buton / Vurgu:       #3A482E
+     - İnce Çizgi / Kenarlık:      #D8D0BE
+   Yazı Tipleri:
+     - Başlık (Serif): Cormorant Garamond (Canva'da mevcut)
+     - Metin (Sans):   Plus Jakarta Sans  (Canva'da mevcut)
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #f7f3ea;
+  --bg-linen: #efe9dc;
+  --bg-card: #fcf9f2;
+  --ink-olive: #2b3522;
+  --ink-muted: #505d44;
+  --ink-soft: #6a755e;
+  --accent-olive: #3a482e;
+  --accent-olive-hover: #2b3522;
+  --border-hairline: #d8d0be;
+  --border-strong: #bfb6a1;
+
+  --font-serif: "Cormorant Garamond", "Adobe Garamond Pro", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --container-max: 1160px;
+  --container-narrow: 720px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-ivory);
+  color: var(--ink-olive);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent-olive);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Containers & Utilities */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.container.narrow {
+  max-width: var(--container-narrow);
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* ==========================================================================
+   Header / Minimal Navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: rgba(247, 243, 234, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(216, 208, 190, 0.8);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+}
+
+.monogram {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-olive);
+  white-space: nowrap;
+}
+
+.monogram span {
+  font-style: italic;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  transition: color 0.2s ease;
+}
+
+.site-nav a:hover {
+  color: var(--ink-olive);
+}
+
+.site-nav .nav-cta {
+  padding: 8px 18px;
+  border: 1px solid var(--accent-olive);
+  border-radius: var(--radius-pill);
+  color: var(--ink-olive);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-nav .nav-cta:hover {
+  background-color: var(--accent-olive);
+  color: var(--bg-card);
+}
+
+/* ==========================================================================
+   1. Hero / İlk Ekran
+   ========================================================================== */
+.hero {
+  padding-block: 72px 88px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.couple-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 5.2vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--ink-olive);
+}
+
+.couple-title .ampersand {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.event-meta {
+  margin: 16px 0 0;
+  font-size: 1.06rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.hairline {
+  width: 56px;
+  height: 1px;
+  background-color: var(--border-strong);
+  margin: 26px 0;
+}
+
+.hero-quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 2vw, 1.6rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-olive);
+  max-width: 34ch;
+}
+
+.hero-actions {
+  margin-top: 32px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 13px 28px;
+  background-color: var(--accent-olive);
+  color: var(--bg-card);
+  border: 1px solid var(--accent-olive);
+  border-radius: var(--radius-pill);
+  font-size: 0.96rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-olive-hover);
+  border-color: var(--accent-olive-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(43, 53, 34, 0.14);
+}
+
+.btn-arrow {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.btn-primary:hover .btn-arrow {
+  transform: translateY(2px);
+}
+
+.hero-media {
+  margin: 0;
+}
+
+.cover-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-linen);
+  box-shadow: 0 22px 48px rgba(43, 53, 34, 0.09);
+  aspect-ratio: 3 / 2;
+}
+
+.cover-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==========================================================================
+   Shared Sections
+   ========================================================================== */
+.section {
+  padding-block: 88px;
+  scroll-margin-top: 64px;
+}
+
+.section-tinted {
+  background-color: var(--bg-linen);
+  border-top: 1px solid rgba(216, 208, 190, 0.75);
+  border-bottom: 1px solid rgba(216, 208, 190, 0.75);
+}
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-label {
+  margin: 0 0 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink-olive);
+  text-wrap: balance;
+}
+
+.section-subtitle {
+  margin: 12px 0 0;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   2. Davet Metni
+   ========================================================================== */
+.botanical-mark {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--ink-soft);
+}
+
+.lead-text {
+  margin: 24px auto 0;
+  max-width: 56ch;
+  font-size: 1.08rem;
+  line-height: 1.82;
+  color: var(--ink-olive);
+}
+
+.signature {
+  margin: 28px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   3. Program / Timeline
+   ========================================================================== */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 32px 28px 34px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-step {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.timeline-time {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 500;
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-olive);
+}
+
+.timeline-heading {
+  margin: 12px 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--ink-olive);
+}
+
+.timeline-desc {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   4. Mekân
+   ========================================================================== */
+.venue-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.venue-note-inline {
+  display: inline-block;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.62em;
+  color: var(--ink-muted);
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.body-text {
+  margin: 22px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: var(--ink-muted);
+  max-width: 48ch;
+}
+
+.venue-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+}
+
+.detail-list {
+  margin: 0;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid rgba(216, 208, 190, 0.7);
+  align-items: baseline;
+}
+
+.detail-row:first-child {
+  padding-top: 2px;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.detail-row dt {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.detail-row dd {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-olive);
+}
+
+/* ==========================================================================
+   5. Katılım / RSVP (Yalnızca Önizleme)
+   ========================================================================== */
+.rsvp-preview-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 36px 40px;
+  box-shadow: 0 14px 36px rgba(43, 53, 34, 0.05);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.rsvp-preview-card.is-highlighted {
+  border-color: var(--accent-olive);
+  box-shadow: 0 0 0 3px rgba(58, 72, 46, 0.14), 0 14px 36px rgba(43, 53, 34, 0.07);
+}
+
+.preview-pill-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.preview-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-linen);
+  border: 1px solid var(--border-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink-olive);
+}
+
+.preview-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  user-select: none;
+}
+
+.preview-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.preview-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.preview-box {
+  padding: 13px 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-ivory);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.preview-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.preview-chip {
+  padding: 12px 14px;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-ivory);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.preview-chip.is-selected {
+  border-color: var(--accent-olive);
+  background-color: rgba(58, 72, 46, 0.1);
+  color: var(--ink-olive);
+}
+
+.preview-action-row {
+  margin-top: 6px;
+  text-align: center;
+}
+
+.btn-preview-disabled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(58, 72, 46, 0.14);
+  border: 1px solid rgba(58, 72, 46, 0.25);
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: not-allowed;
+}
+
+.preview-disclaimer {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(216, 208, 190, 0.75);
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Footer / Alt Bilgi
+   ========================================================================== */
+.site-footer {
+  padding-block: 44px 52px;
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--bg-linen);
+}
+
+.footer-monogram {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink-olive);
+}
+
+.footer-date {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.footer-note {
+  margin: 18px 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-olive);
+}
+
+/* ==========================================================================
+   Responsive — Tablet & Mobile (390 px tested & refined)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero {
+    padding-block: 40px 56px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-media {
+    order: -1;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hairline {
+    margin-inline: auto;
+  }
+
+  .hero-quote {
+    margin-inline: auto;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .venue-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    padding-inline: 20px;
+  }
+
+  .header-inner {
+    min-height: 54px;
+  }
+
+  .monogram {
+    font-size: 1.25rem;
+  }
+
+  .site-nav {
+    gap: 14px;
+  }
+
+  .site-nav a:not(.nav-cta):not(.language-switch) {
+    display: none;
+  }
+
+  .site-nav .nav-cta {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+  }
+
+  .hero {
+    padding-block: 22px 48px;
+  }
+
+  .hero-grid {
+    gap: 24px;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+  }
+
+  .couple-title {
+    font-size: 2.85rem;
+  }
+
+  .event-meta {
+    margin-top: 10px;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hairline {
+    margin: 18px auto;
+  }
+
+  .hero-quote {
+    font-size: 1.26rem;
+    line-height: 1.48;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    max-width: 280px;
+    min-height: 48px;
+    font-size: 0.98rem;
+  }
+
+  .section {
+    padding-block: 56px;
+    scroll-margin-top: 54px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-size: 2.05rem;
+  }
+
+  .lead-text,
+  .body-text {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .timeline-item {
+    padding: 24px 22px;
+  }
+
+  .timeline-time {
+    font-size: 2.05rem;
+  }
+
+  .timeline-heading {
+    font-size: 1.4rem;
+  }
+
+  .venue-card {
+    padding: 20px 20px;
+  }
+
+  .detail-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-block: 12px;
+  }
+
+  .rsvp-preview-card {
+    padding: 24px 20px;
+  }
+
+  .preview-field-row,
+  .preview-chips {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-disclaimer {
+    font-size: 0.9rem;
+  }
+
+  .site-footer {
+    padding-block: 36px 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-primary,
+  .btn-arrow,
+  .rsvp-preview-card {
+    transition: none;
+  }
+}

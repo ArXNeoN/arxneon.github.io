@@ -1,0 +1,14 @@
+.log-desk { max-width: 960px; width: calc(100% - 32px); margin: 30px auto; }
+.log-content { padding: clamp(16px, 4vw, 38px); }
+.log-content h1 { margin: 0 0 14px; font-size: clamp(3rem, 7vw, 5.25rem); }
+.log-content p { color: var(--muted); line-height: 1.5; }
+.doc { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+#analyze-form { margin-top: 20px; }
+.log-content label { display: block; font-weight: 600; }
+.log-content textarea, .log-content input, #result { background: #100e1b; border: 1px solid var(--line); border-radius: 7px; color: var(--text); padding: 10px; font: .9rem/1.6 var(--mono); }
+.log-content textarea { width: 100%; display: block; margin: 6px 0 12px; resize: vertical; }
+.log-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.log-content input { display: block; width: 90px; margin-top: 5px; }
+.log-controls button { border-radius: 7px; border: 1px solid var(--line); padding: 7px 12px; min-height: 42px; }
+#load-sample { background: #282138; }
+#result { overflow: auto; color: var(--green); margin-bottom: 0; }
