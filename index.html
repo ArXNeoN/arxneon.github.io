@@ -19,7 +19,7 @@
   <div class="desktop">
     <aside class="dock" aria-label="Workspace shortcuts">
       <a class="dock-icon active" href="#projects" aria-label="Projects" title="Projects"><span class="folder" aria-hidden="true"></span></a>
-      <button class="dock-icon" type="button" data-terminal aria-label="Open terminal" title="Open terminal">&gt;_</button>
+      <button class="dock-icon" type="button" data-terminal aria-label="Focus terminal" title="Focus terminal">&gt;_</button>
     </aside>
     <main class="window">
       <div class="titlebar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>~/portfolio</span></div>
@@ -29,24 +29,32 @@
           <h1 id="intro">Mert K<span>.</span></h1>
           <p class="lead">Web developer building responsive sites and practical browser tools.</p>
           <nav class="feature-links" aria-label="Portfolio links">
-            <a class="primary" href="#projects">Explore projects</a>
             <a href="https://github.com/ArXNeoN">GitHub profile</a>
-            <a href="#video-editing">Video editing</a>
-            <a href="#web-design">Web design</a>
+            <a href="mailto:trfreddytr@gmail.com">Email Mert</a>
           </nav>
         </div>
-        <pre class="code enter" aria-hidden="true"><span class="comment">// workspace.config.js</span>
-<span class="keyword">export default</span> {
-  focus: [
-    <span class="literal">'web development'</span>,
-    <span class="literal">'browser tools'</span>
-  ],
-  demos: <span class="literal">true</span>
-};</pre>
+        <div class="workspace">
+          <section class="workspace-pane" id="file-browser" aria-labelledby="files-title" hidden>
+            <div class="titlebar"><h2 id="files-title">Project files</h2></div>
+            <nav class="folder-nav" aria-label="Project folders">
+              <a href="#projects"><span class="folder" aria-hidden="true"></span>Software</a>
+              <a href="#web-design"><span class="folder" aria-hidden="true"></span>Web design</a>
+              <a href="#video-editing"><span class="folder" aria-hidden="true"></span>Video</a>
+            </nav>
+            <ul class="file-list" aria-label="Projects in the selected folder"></ul>
+          </section>
+          <section class="workspace-pane" id="terminal" aria-labelledby="terminal-title" hidden>
+            <div class="titlebar"><h2 id="terminal-title">Terminal</h2></div>
+            <div class="terminal-body">
+              <pre id="terminal-output" aria-live="polite">Type help, or try ls to list the projects.</pre>
+              <form id="terminal-form"><label for="command">mert@studio:<span id="terminal-path">~</span>$</label><input id="command" placeholder="Enter a command" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></form>
+            </div>
+          </section>
+        </div>
       </section>
-      <section class="projects" id="projects" aria-labelledby="project-heading">
+      <section class="projects" id="projects" data-folder="software" aria-labelledby="project-heading">
         <div class="section-top"><h2 id="project-heading"><span class="folder" aria-hidden="true"></span> Software projects</h2></div>
-        <article class="feature reveal">
+        <article class="feature reveal" data-file="tracker">
           <div>
             <span class="type">FULL STACK · REST · SQL</span>
             <h3>Freelance Tracker</h3>
@@ -66,7 +74,7 @@
             <img src="tracker-guide.gif" width="840" height="630" loading="lazy" alt="Creating a job, moving it to In progress, and filtering the board.">
           </details>
         </article>
-        <article class="feature reveal">
+        <article class="feature reveal" data-file="logtally">
           <div>
             <span class="type">NODE.JS CLI · NO DEPENDENCIES</span>
             <h3>Logtally</h3>
@@ -87,19 +95,19 @@ REQUESTS   5XX   AVG MS   ROUTE
           </details>
         </article>
         <div class="grid">
-          <article class="project reveal">
+          <article class="project reveal" data-file="game">
             <div class="cover game-cover" aria-hidden="true"><span></span><i></i><b></b></div>
             <div class="project-body"><span class="type">ARCADE · CANVAS</span><h3>Signal Drift</h3><p>Pilot a relay pod through a neon service tunnel by reversing gravity.</p><a href="signal-drift.html">Play in browser</a></div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-file="csv">
             <div class="cover csv-cover" aria-hidden="true"><div class="sheet"><span>contacts.csv</span><b>name &nbsp; email &nbsp; city</b><i>01 &nbsp; Ada &nbsp;&nbsp; London</i><i>02 &nbsp; Deniz &nbsp; Istanbul</i><i>03 &nbsp; Sam &nbsp;&nbsp; Austin</i></div></div>
             <div class="project-body"><span class="type">BROWSER TOOL · JAVASCRIPT</span><h3>CSV Desk</h3><p>Clean, preview and download a tidy CSV. Files are processed in your browser.</p><a href="csv.html">Run demo</a></div>
           </article>
         </div>
       </section>
-      <section class="projects video-editing" id="video-editing" aria-labelledby="video-editing-heading">
+      <section class="projects video-editing" id="video-editing" data-folder="video" aria-labelledby="video-editing-heading">
         <div class="section-top"><h2 id="video-editing-heading">Video Editing</h2></div>
-        <article class="feature video-feature reveal">
+        <article class="feature video-feature reveal" data-file="bob">
           <div>
             <h3>This Is Bob</h3>
             <p>A 27-second vertical short with an animated character, punchy captions and an illustrated before-and-after edit.</p>
@@ -110,7 +118,7 @@ REQUESTS   5XX   AVG MS   ROUTE
           </video>
           <p class="video-note" id="this-is-bob-note">View and retention figures are illustrative.</p>
         </article>
-        <article class="feature video-feature reveal">
+        <article class="feature video-feature reveal" data-file="promo">
           <div>
             <h3>Freelance Tracker promo</h3>
             <p>A 24-second vertical ad with an animated presenter, product footage and English captions.</p>
@@ -121,14 +129,14 @@ REQUESTS   5XX   AVG MS   ROUTE
           </video>
         </article>
       </section>
-      <section class="projects web-design" id="web-design" aria-labelledby="web-design-heading">
+      <section class="projects web-design" id="web-design" data-folder="web" aria-labelledby="web-design-heading">
         <div class="section-top"><h2 id="web-design-heading"><span class="folder" aria-hidden="true"></span> Web design demos</h2></div>
         <div class="grid">
-          <article class="project reveal">
+          <article class="project reveal" data-file="wedding">
             <img class="cover" src="wedding.jpg" alt="">
             <div class="project-body"><span class="type">WEB DESIGN · BILINGUAL</span><h3>Defne &amp; Mert</h3><p>A garden wedding invitation with Turkish and English versions.</p><a href="wedding.html">Open English demo</a></div>
           </article>
-          <article class="project reveal">
+          <article class="project reveal" data-file="birthday">
             <img class="cover birthday" src="birthday.webp" alt="">
             <div class="project-body"><span class="type">WEB DESIGN · RESPONSIVE</span><h3>Emily’s Birthday</h3><p>A colorful party invitation with a design that adapts to mobile.</p><a href="birthday.html">Open demo</a></div>
           </article>
@@ -141,12 +149,9 @@ REQUESTS   5XX   AVG MS   ROUTE
       </footer>
     </main>
   </div>
-  <dialog id="terminal" aria-labelledby="terminal-title">
-    <div class="titlebar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="terminal-title">mert@studio · Terminal</span><button type="button" data-close aria-label="Close terminal">×</button></div>
-    <div class="terminal-body">
-      <pre id="terminal-output" aria-live="polite">Type help to see available commands.</pre>
-      <form id="terminal-form"><label for="command">mert@studio:~$</label> <input id="command" autocomplete="off" spellcheck="false" aria-label="Terminal command"></form>
-    </div>
+  <dialog id="project-preview" aria-labelledby="preview-title">
+    <div class="titlebar"><span id="preview-title">Project preview</span><button type="button" data-close aria-label="Close project preview" autofocus>×</button></div>
+    <div class="preview-body"></div>
   </dialog>
 </body>
 </html>
