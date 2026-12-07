@@ -5,153 +5,127 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Mert K. builds websites and browser tools. Try the projects live.">
   <title>Mert K. | Developer Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=workspace">
-  <script src="desktop.js?v=workspace" defer></script>
+  <link rel="stylesheet" href="style.css?v=tab-boot">
+  <script src="desktop.js?v=tab-boot" defer></script>
   <script src="motion.js" defer></script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="panel">
     <a class="brand" href="./" aria-label="Mert K. home"><span class="mark" aria-hidden="true">&gt;_</span> MERT K.</a>
-    <span class="panel-center">Developer workspace</span>
-    <button class="terminal-toggle" type="button" data-terminal><span aria-hidden="true">&gt;_</span> Terminal</button>
+    <nav class="profile-links" aria-label="Profile and contact">
+      <a href="https://github.com/ArXNeoN">GitHub profile <span aria-hidden="true">↗</span></a>
+      <a class="contact-link" href="mailto:trfreddytr@gmail.com">Email me</a>
+    </nav>
   </header>
   <div class="desktop">
-    <aside class="dock" aria-label="Workspace shortcuts">
-      <a class="dock-icon active" href="#projects" aria-label="Projects" title="Projects"><span class="folder" aria-hidden="true"></span></a>
-      <button class="dock-icon" type="button" data-terminal aria-label="Focus terminal" title="Focus terminal">&gt;_</button>
-    </aside>
-    <main class="window">
-      <div class="titlebar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>~/portfolio</span></div>
-      <section class="hero" aria-labelledby="intro">
-        <div class="intro enter">
-          <div class="prompt"><span>mert@studio</span><span>:</span><span class="path">~</span>$ whoami</div>
-          <h1 id="intro">Mert K<span>.</span></h1>
-          <p class="lead">Web developer building responsive sites and practical browser tools.</p>
-          <nav class="feature-links" aria-label="Portfolio links">
-            <a href="https://github.com/ArXNeoN">GitHub profile</a>
-            <a href="mailto:trfreddytr@gmail.com">Email Mert</a>
-          </nav>
-        </div>
-        <div class="workspace">
-          <section class="workspace-pane" id="file-browser" aria-labelledby="files-title" hidden>
-            <div class="titlebar"><h2 id="files-title">Project files</h2></div>
-            <nav class="folder-nav" aria-label="Project folders">
-              <a href="#projects"><span class="folder" aria-hidden="true"></span>Software</a>
-              <a href="#web-design"><span class="folder" aria-hidden="true"></span>Web design</a>
-              <a href="#video-editing"><span class="folder" aria-hidden="true"></span>Video</a>
-            </nav>
-            <ul class="file-list" aria-label="Projects in the selected folder"></ul>
-          </section>
-          <section class="workspace-pane" id="terminal" aria-labelledby="terminal-title" hidden>
-            <div class="titlebar"><h2 id="terminal-title">Terminal</h2></div>
-            <div class="terminal-body">
-              <pre id="terminal-output" aria-live="polite">Type help, or try ls to list the projects.</pre>
-              <form id="terminal-form"><label for="command">mert@studio:<span id="terminal-path">~</span>$</label><input id="command" placeholder="Enter a command" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></form>
-            </div>
-          </section>
-        </div>
-      </section>
+    <main class="window" id="workspace">
+      <div class="tab-strip">
+        <nav class="workspace-tabs" aria-label="Portfolio tabs">
+          <a id="tab-projects" href="#projects"><span class="folder" aria-hidden="true"></span>Software</a>
+          <a id="tab-web-design" href="#web-design"><span class="folder" aria-hidden="true"></span>Web design</a>
+          <a id="tab-video-editing" href="#video-editing"><span class="folder" aria-hidden="true"></span>Video</a>
+          <a id="tab-terminal" href="#terminal"><span class="tab-prompt" aria-hidden="true">&gt;_</span>Terminal</a>
+        </nav>
+        <span class="window-path" aria-hidden="true">~/portfolio</span>
+      </div>
+      <header class="intro">
+        <h1>Mert K<span>.</span></h1>
+        <p class="lead">Web developer building responsive sites and practical browser tools.</p>
+      </header>
       <section class="projects" id="projects" data-folder="software" aria-labelledby="project-heading">
-        <div class="section-top"><h2 id="project-heading"><span class="folder" aria-hidden="true"></span> Software projects</h2></div>
-        <article class="feature reveal" data-file="tracker">
-          <div>
-            <span class="type">FULL STACK · REST · SQL</span>
-            <h3>Freelance Tracker</h3>
-            <p>Save leads, track replies and move work from application to payment. Each account has a private board.</p>
-            <div class="feature-links"><a id="tracker-demo" class="primary" href="https://freelance-tracker.arxneon.workers.dev/">Open the tracker</a><a href="https://github.com/ArXNeoN/freelance-tracker">View source</a></div>
-          </div>
-          <pre aria-hidden="true"><span>GET /api/jobs</span>
-[
-  {
-    "title": "Landing page refresh",
-    "stage": "in_progress"
-  }
-]</pre>
-          <details class="project-guide">
-            <summary>How to use Freelance Tracker</summary>
-            <p>Create a sample account, save a lead, and move it to In progress.</p>
-            <img src="tracker-guide.gif" width="840" height="630" loading="lazy" alt="Creating a job, moving it to In progress, and filtering the board.">
-          </details>
-        </article>
-        <article class="feature reveal" data-file="logtally">
-          <div>
-            <span class="type">NODE.JS CLI · NO DEPENDENCIES</span>
-            <h3>Logtally</h3>
-            <p>Stream HTTP logs from a file or stdin. Filter by status and find the busiest routes, server errors and average response times.</p>
-            <div class="feature-links"><a class="primary" href="logtally.html">Try Logtally</a><a href="https://github.com/ArXNeoN/logtally#readme">Read the README</a></div>
-          </div>
-          <pre aria-hidden="true"><span>$ node cli.js --min-status 400 sample.jsonl</span>
-Requests: 3  Server errors: 2  Invalid lines: 1
-
-REQUESTS   5XX   AVG MS   ROUTE
-       1     1      640   /api/catalog
-       1     1     1200   /api/orders
-       1     0        6   /favicon.ico</pre>
-          <details class="project-guide">
-            <summary>How to use Logtally</summary>
-            <p>Load the sample logs, set the minimum status to 400, and analyze the results.</p>
-            <img src="logtally-guide.gif" width="840" height="630" loading="lazy" alt="Loading sample HTTP logs and reading the results after filtering for status 400 and higher.">
-          </details>
-        </article>
-        <div class="grid">
-          <article class="project reveal" data-file="game">
-            <div class="cover game-cover" aria-hidden="true"><span></span><i></i><b></b></div>
+        <div class="section-top"><h2 id="project-heading">Software projects</h2></div>
+        <div class="project-grid software-grid">
+          <article class="project" data-file="tracker" tabindex="-1">
+            <img class="cover" src="tracker-cover.webp" width="720" height="360" alt="">
+            <div class="project-body">
+              <span class="type">FULL STACK · REST · SQL</span>
+              <h3>Freelance Tracker</h3>
+              <p>Save leads, track replies and move work from application to payment. Each account has a private board.</p>
+              <div class="feature-links"><a href="https://freelance-tracker.arxneon.workers.dev/">Open demo</a><a href="https://github.com/ArXNeoN/freelance-tracker">Source</a></div>
+              <details class="project-guide">
+                <summary>How to use Freelance Tracker</summary>
+                <p>Create a sample account, save a lead, and move it to In progress.</p>
+                <img src="tracker-guide.gif" width="840" height="630" loading="lazy" alt="Creating a job, moving it to In progress, and filtering the board.">
+              </details>
+            </div>
+          </article>
+          <article class="project" data-file="logtally" tabindex="-1">
+            <img class="cover" src="logtally-cover.webp" width="720" height="360" alt="">
+            <div class="project-body">
+              <span class="type">NODE.JS CLI · NO DEPENDENCIES</span>
+              <h3>Logtally</h3>
+              <p>Stream HTTP logs from a file or stdin. Find busy routes, server errors and average response times.</p>
+              <div class="feature-links"><a href="logtally.html">Try Logtally</a><a href="https://github.com/ArXNeoN/logtally#readme">README</a></div>
+              <details class="project-guide">
+                <summary>How to use Logtally</summary>
+                <p>Load the sample logs, set the minimum status to 400, and analyze the results.</p>
+                <img src="logtally-guide.gif" width="840" height="630" loading="lazy" alt="Loading sample HTTP logs and reading the results after filtering for status 400 and higher.">
+              </details>
+            </div>
+          </article>
+          <article class="project" data-file="game" tabindex="-1">
+            <img class="cover" src="signal-cover.webp" width="720" height="360" alt="">
             <div class="project-body"><span class="type">ARCADE · CANVAS</span><h3>Signal Drift</h3><p>Pilot a relay pod through a neon service tunnel by reversing gravity.</p><a href="signal-drift.html">Play in browser</a></div>
           </article>
-          <article class="project reveal" data-file="csv">
-            <div class="cover csv-cover" aria-hidden="true"><div class="sheet"><span>contacts.csv</span><b>name &nbsp; email &nbsp; city</b><i>01 &nbsp; Ada &nbsp;&nbsp; London</i><i>02 &nbsp; Deniz &nbsp; Istanbul</i><i>03 &nbsp; Sam &nbsp;&nbsp; Austin</i></div></div>
+          <article class="project" data-file="csv" tabindex="-1">
+            <img class="cover" src="csv-cover.webp" width="720" height="360" alt="">
             <div class="project-body"><span class="type">BROWSER TOOL · JAVASCRIPT</span><h3>CSV Desk</h3><p>Clean, preview and download a tidy CSV. Files are processed in your browser.</p><a href="csv.html">Run demo</a></div>
           </article>
         </div>
       </section>
       <section class="projects video-editing" id="video-editing" data-folder="video" aria-labelledby="video-editing-heading">
-        <div class="section-top"><h2 id="video-editing-heading">Video Editing</h2></div>
-        <article class="feature video-feature reveal" data-file="bob">
-          <div>
-            <h3>This Is Bob</h3>
-            <p>A 27-second vertical short with an animated character, punchy captions and an illustrated before-and-after edit.</p>
-          </div>
-          <video class="video-sample" width="1080" height="1920" controls playsinline preload="none" poster="this-is-bob-shorts.webp" aria-label="This Is Bob short-form video editing sample" aria-describedby="this-is-bob-note">
-            <source src="this-is-bob-shorts.mp4" type="video/mp4">
-            <a href="this-is-bob-shorts.mp4">Open the video</a>
-          </video>
-          <p class="video-note" id="this-is-bob-note">View and retention figures are illustrative.</p>
-        </article>
-        <article class="feature video-feature reveal" data-file="promo">
-          <div>
-            <h3>Freelance Tracker promo</h3>
-            <p>A 24-second vertical ad with an animated presenter, product footage and English captions.</p>
-          </div>
-          <video class="video-sample" width="540" height="960" controls playsinline preload="none" poster="freelance-tracker-video-editing.webp" aria-label="Freelance Tracker short-form video editing sample">
-            <source src="freelance-tracker-video-editing.mp4" type="video/mp4">
-            <a href="freelance-tracker-video-editing.mp4">Open the video</a>
-          </video>
-        </article>
+        <div class="section-top"><h2 id="video-editing-heading">Video editing</h2></div>
+        <div class="project-grid video-grid">
+          <article class="project video-card" data-file="bob" tabindex="-1">
+            <div>
+              <h3>This Is Bob</h3>
+              <p>A 27-second vertical short with an animated character, punchy captions and an illustrated before-and-after edit.</p>
+            </div>
+            <video class="video-sample" width="1080" height="1920" controls playsinline preload="none" poster="this-is-bob-shorts.webp" aria-label="This Is Bob short-form video editing sample" aria-describedby="this-is-bob-note">
+              <source src="this-is-bob-shorts.mp4" type="video/mp4">
+              <a href="this-is-bob-shorts.mp4">Open the video</a>
+            </video>
+            <p class="video-note" id="this-is-bob-note">View and retention figures are illustrative.</p>
+          </article>
+          <article class="project video-card" data-file="promo" tabindex="-1">
+            <div>
+              <h3>Freelance Tracker promo</h3>
+              <p>A 24-second vertical ad with an animated presenter, product footage and English captions.</p>
+            </div>
+            <video class="video-sample" width="540" height="960" controls playsinline preload="none" poster="freelance-tracker-video-editing.webp" aria-label="Freelance Tracker short-form video editing sample">
+              <source src="freelance-tracker-video-editing.mp4" type="video/mp4">
+              <a href="freelance-tracker-video-editing.mp4">Open the video</a>
+            </video>
+          </article>
+        </div>
       </section>
       <section class="projects web-design" id="web-design" data-folder="web" aria-labelledby="web-design-heading">
-        <div class="section-top"><h2 id="web-design-heading"><span class="folder" aria-hidden="true"></span> Web design demos</h2></div>
-        <div class="grid">
-          <article class="project reveal" data-file="wedding">
+        <div class="section-top"><h2 id="web-design-heading">Web design demos</h2></div>
+        <div class="project-grid">
+          <article class="project" data-file="wedding" tabindex="-1">
             <img class="cover" src="wedding.jpg" alt="">
             <div class="project-body"><span class="type">WEB DESIGN · BILINGUAL</span><h3>Defne &amp; Mert</h3><p>A garden wedding invitation with Turkish and English versions.</p><a href="wedding.html">Open English demo</a></div>
           </article>
-          <article class="project reveal" data-file="birthday">
+          <article class="project" data-file="birthday" tabindex="-1">
             <img class="cover birthday" src="birthday.webp" alt="">
             <div class="project-body"><span class="type">WEB DESIGN · RESPONSIVE</span><h3>Emily’s Birthday</h3><p>A colorful party invitation with a design that adapts to mobile.</p><a href="birthday.html">Open demo</a></div>
           </article>
         </div>
       </section>
-      <footer class="desktop-footer">
-        <span><b aria-hidden="true">$</b> End of workspace</span>
-        <a href="mailto:trfreddytr@gmail.com">Email Mert</a>
-        <a href="#">Back to top</a>
-      </footer>
+      <section class="terminal-pane" id="terminal" aria-labelledby="terminal-title" hidden>
+        <h2 id="terminal-title" class="sr-only">Terminal</h2>
+        <div class="terminal-body">
+          <pre id="terminal-output" aria-live="polite">Type help to see available commands.</pre>
+          <form id="terminal-form">
+            <label for="command">mert@studio:<span id="terminal-path">~</span>$</label>
+            <input id="command" placeholder="Enter a command" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command">
+            <button type="submit">Run</button>
+          </form>
+        </div>
+      </section>
+      <footer class="desktop-footer"><span><b aria-hidden="true">$</b> ~/portfolio</span><a href="#workspace">Back to top</a></footer>
     </main>
   </div>
-  <dialog id="project-preview" aria-labelledby="preview-title">
-    <div class="titlebar"><span id="preview-title">Project preview</span><button type="button" data-close aria-label="Close project preview" autofocus>×</button></div>
-    <div class="preview-body"></div>
-  </dialog>
 </body>
 </html>
