@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A one-button gravity arcade game.">
+  <title>Signal Drift | Mert K.</title>
+  <link rel="stylesheet" href="game.css">
+  <script src="game.js" type="module"></script>
+</head>
+<body>
+  <header><a href="./">Portfolio</a><span>Arcade by Mert K.</span></header>
+  <main>
+    <div class="game-title"><div><h1>Signal Drift</h1><p>Reverse gravity to pilot a relay pod through the service tunnel.</p></div><div class="scores"><span>Score <strong id="score">0</strong></span><span>Best <strong id="best">0</strong></span></div></div>
+    <div id="field" class="field">
+      <canvas id="canvas" width="840" height="430" aria-label="Relay pod and tunnel gates"></canvas>
+      <div id="overlay" class="overlay">
+        <strong id="state-title">Ready to launch?</strong>
+        <button id="start" type="button">Launch</button>
+      </div>
+    </div>
+    <div class="controls">
+      <p><kbd>Space</kbd> · <kbd>↑</kbd> · Tap the tunnel to reverse gravity.</p>
+      <button id="flip" type="button" disabled>Reverse gravity</button>
+      <button id="pause" type="button" disabled>Pause</button>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>

@@ -12,11 +12,13 @@ document.querySelectorAll("[data-terminal]").forEach((button) => {
 document.querySelector("[data-close]").addEventListener("click", () => terminal.close());
 
 const responses = new Map([
-  ["help", "help · whoami · ls · open logtally · open csv · open wedding · open birthday · clear"],
+  ["help", "help · whoami · ls · open tracker · open game · open logtally · open csv · open wedding · open birthday · clear"],
   ["whoami", "Mert K. — Web developer"],
-  ["ls", "logtally/    csv/    wedding/    birthday/"]
+  ["ls", "tracker/    game/    logtally/    csv/    wedding/    birthday/"]
 ]);
 const demos = new Map([
+  ["open tracker", "https://mertk-freelance-tracker.okul-test-5130.chatgpt.site/"],
+  ["open game", "signal-drift.html"],
   ["open logtally", "logtally.html"],
   ["open csv", "csv.html"],
   ["open wedding", "wedding.html"],
