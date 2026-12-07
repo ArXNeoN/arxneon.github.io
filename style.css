@@ -84,7 +84,8 @@ h3 { margin: 6px 0 4px; font-size: 1.23rem; }
 .feature pre span { color: var(--green); }
 .feature-links { display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; }
 .feature-links a:not(.primary), .desktop-footer a { text-decoration: underline; text-underline-offset: 4px; color: var(--green); }
-.video-feature { margin-bottom: 0; }
+.video-feature:last-child { margin-bottom: 0; }
+.video-note { grid-column: 1 / -1; margin: 0; font-size: .8rem; }
 .video-sample { display: block; width: min(100%, 232px); height: auto; aspect-ratio: 9 / 16; justify-self: center; border: 1px solid var(--line); border-radius: 10px; background: #131421; }
 .project-guide { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid var(--line); }
 .project-guide summary { width: fit-content; color: var(--green); cursor: pointer; font-weight: 600; }
