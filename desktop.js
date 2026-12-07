@@ -13,6 +13,8 @@ const form = document.querySelector("#terminal-form");
 const commandInput = document.querySelector("#command");
 const output = document.querySelector("#terminal-output");
 const terminalPath = document.querySelector("#terminal-path");
+const expandedVideo = document.querySelector(".expanded-video");
+const expandedVideoContent = expandedVideo.querySelector(".expanded-video-content");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const sectionBoot = document.createElement("pre");
 sectionBoot.className = "section-boot";
@@ -104,6 +106,7 @@ function playSectionBoot(panel, afterReveal) {
 
 function selectTab(tab, afterReveal) {
   if (tab === activeTab) return;
+  if (expandedVideo.open) expandedVideo.close();
   stopSectionBoot();
   activeTab = tab;
   tabs.forEach((item, index) => {
@@ -167,6 +170,54 @@ tabs.forEach((tab, index) => {
 });
 window.addEventListener("hashchange", readLocation);
 readLocation();
+
+for (const player of document.querySelectorAll(".video-player")) {
+  const video = player.querySelector("video");
+  const actions = player.querySelector(".video-actions");
+  const mute = actions.querySelector("[data-mute]");
+  const fullscreen = actions.querySelector("[data-fullscreen]");
+
+  function syncMuteLabel() {
+    mute.textContent = video.muted || video.volume === 0 ? "Unmute" : "Mute";
+  }
+
+  mute.addEventListener("click", () => {
+    const silent = video.muted || video.volume === 0;
+    if (silent && video.volume === 0) video.volume = 1;
+    video.muted = !silent;
+    syncMuteLabel();
+  });
+  video.addEventListener("volumechange", syncMuteLabel);
+  fullscreen.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenEnabled && video.requestFullscreen) {
+        await video.requestFullscreen();
+        return;
+      }
+      if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+        return;
+      }
+    } catch {
+      // Use the in-page player if browser fullscreen is blocked.
+    }
+    const card = player.parentElement;
+    const placeholder = document.createComment("Video player position");
+    player.before(placeholder);
+    expandedVideoContent.append(player);
+    fullscreen.hidden = true;
+    expandedVideo.setAttribute("aria-label", card.querySelector("h3").textContent);
+    expandedVideo.addEventListener("close", () => {
+      placeholder.replaceWith(player);
+      fullscreen.hidden = false;
+      if (card.closest("[hidden]")) video.pause();
+      else fullscreen.focus({ preventScroll: true });
+    }, { once: true });
+    expandedVideo.showModal();
+  });
+  syncMuteLabel();
+  actions.hidden = false;
+}
 
 function runCommand(command, argument) {
   const name = argument.replace(/\/$/, "");

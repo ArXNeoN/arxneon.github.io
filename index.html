@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Mert K. builds websites and browser tools. Try the projects live.">
   <title>Mert K. | Developer Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=tab-boot">
-  <script src="desktop.js?v=tab-boot" defer></script>
+  <link rel="stylesheet" href="style.css?v=expanded-player">
+  <script src="desktop.js?v=expanded-player" defer></script>
   <script src="motion.js" defer></script>
 </head>
 <body>
@@ -46,7 +46,10 @@
               <details class="project-guide">
                 <summary>How to use Freelance Tracker</summary>
                 <p>Create a sample account, save a lead, and move it to In progress.</p>
-                <img src="tracker-guide.gif" width="840" height="630" loading="lazy" alt="Creating a job, moving it to In progress, and filtering the board.">
+                <a class="guide-image" href="tracker-guide.gif" target="_blank" rel="noopener">
+                  <img src="tracker-guide.gif" width="840" height="630" loading="lazy" alt="Creating a job, moving it to In progress, and filtering the board.">
+                  <span>Open full-size guide <span aria-hidden="true">↗</span></span>
+                </a>
               </details>
             </div>
           </article>
@@ -60,7 +63,10 @@
               <details class="project-guide">
                 <summary>How to use Logtally</summary>
                 <p>Load the sample logs, set the minimum status to 400, and analyze the results.</p>
-                <img src="logtally-guide.gif" width="840" height="630" loading="lazy" alt="Loading sample HTTP logs and reading the results after filtering for status 400 and higher.">
+                <a class="guide-image" href="logtally-guide.gif" target="_blank" rel="noopener">
+                  <img src="logtally-guide.gif" width="840" height="630" loading="lazy" alt="Loading sample HTTP logs and reading the results after filtering for status 400 and higher.">
+                  <span>Open full-size guide <span aria-hidden="true">↗</span></span>
+                </a>
               </details>
             </div>
           </article>
@@ -82,10 +88,16 @@
               <h3>This Is Bob</h3>
               <p>A 27-second vertical short with an animated character, punchy captions and an illustrated before-and-after edit.</p>
             </div>
-            <video class="video-sample" width="1080" height="1920" controls playsinline preload="none" poster="this-is-bob-shorts.webp" aria-label="This Is Bob short-form video editing sample" aria-describedby="this-is-bob-note">
-              <source src="this-is-bob-shorts.mp4" type="video/mp4">
-              <a href="this-is-bob-shorts.mp4">Open the video</a>
-            </video>
+            <div class="video-player">
+              <video class="video-sample" width="1080" height="1920" controls playsinline preload="none" poster="this-is-bob-shorts.webp" aria-label="This Is Bob short-form video editing sample" aria-describedby="this-is-bob-note">
+                <source src="this-is-bob-shorts.mp4" type="video/mp4">
+                <a href="this-is-bob-shorts.mp4">Open the video</a>
+              </video>
+              <div class="video-actions" role="group" aria-label="This Is Bob video settings" hidden>
+                <button type="button" data-mute>Mute</button>
+                <button type="button" data-fullscreen>Full screen</button>
+              </div>
+            </div>
             <p class="video-note" id="this-is-bob-note">View and retention figures are illustrative.</p>
           </article>
           <article class="project video-card" data-file="promo" tabindex="-1">
@@ -93,10 +105,16 @@
               <h3>Freelance Tracker promo</h3>
               <p>A 24-second vertical ad with an animated presenter, product footage and English captions.</p>
             </div>
-            <video class="video-sample" width="540" height="960" controls playsinline preload="none" poster="freelance-tracker-video-editing.webp" aria-label="Freelance Tracker short-form video editing sample">
-              <source src="freelance-tracker-video-editing.mp4" type="video/mp4">
-              <a href="freelance-tracker-video-editing.mp4">Open the video</a>
-            </video>
+            <div class="video-player">
+              <video class="video-sample" width="540" height="960" controls playsinline preload="none" poster="freelance-tracker-video-editing.webp" aria-label="Freelance Tracker short-form video editing sample">
+                <source src="freelance-tracker-video-editing.mp4" type="video/mp4">
+                <a href="freelance-tracker-video-editing.mp4">Open the video</a>
+              </video>
+              <div class="video-actions" role="group" aria-label="Freelance Tracker promo video settings" hidden>
+                <button type="button" data-mute>Mute</button>
+                <button type="button" data-fullscreen>Full screen</button>
+              </div>
+            </div>
           </article>
         </div>
       </section>
@@ -127,5 +145,9 @@
       <footer class="desktop-footer"><span><b aria-hidden="true">$</b> ~/portfolio</span><a href="#workspace">Back to top</a></footer>
     </main>
   </div>
+  <dialog class="expanded-video" aria-label="Expanded video player">
+    <form method="dialog"><button type="submit" autofocus>Close player</button></form>
+    <div class="expanded-video-content"></div>
+  </dialog>
 </body>
 </html>
