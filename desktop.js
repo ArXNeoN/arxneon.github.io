@@ -17,7 +17,7 @@ const responses = new Map([
   ["ls", "tracker/    game/    logtally/    csv/    wedding/    birthday/"]
 ]);
 const demos = new Map([
-  ["open tracker", "https://mertk-freelance-tracker.okul-test-5130.chatgpt.site/"],
+  ["open tracker", document.querySelector("#tracker-demo").href],
   ["open game", "signal-drift.html"],
   ["open logtally", "logtally.html"],
   ["open csv", "csv.html"],

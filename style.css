@@ -84,6 +84,10 @@ h3 { margin: 6px 0 4px; font-size: 1.23rem; }
 .feature pre span { color: var(--green); }
 .feature-links { display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; }
 .feature-links a:not(.primary), .desktop-footer a { text-decoration: underline; text-underline-offset: 4px; color: var(--green); }
+.project-guide { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid var(--line); }
+.project-guide summary { width: fit-content; color: var(--green); cursor: pointer; font-weight: 600; }
+.project-guide p { max-width: 65ch; }
+.project-guide img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 .desktop-footer { display: flex; justify-content: space-between; gap: 12px; padding: 16px clamp(20px, 4vw, 48px); border-top: 1px solid var(--line); color: var(--muted); font: .84rem var(--mono); }
 .desktop-footer b { color: var(--green); }
 .desktop-footer.arrived { animation: end-pulse .85s ease-out; }
