@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find free time in a busy day with Open Slots.">
+  <title>Open Slots | Mert K.</title>
+  <link rel="stylesheet" href="open-slots.css">
+  <script type="module" src="open-slots-demo.mjs"></script>
+</head>
+<body>
+  <header class="top"><a href="./">&lt; Back to portfolio</a><span>Open Slots</span></header>
+  <main>
+    <header class="intro">
+      <h1>Find an open slot<span>.</span></h1>
+      <p>Set your working hours and add your bookings. Open Slots finds the gaps that fit your minimum duration.</p>
+    </header>
+    <div class="planner">
+      <form id="schedule">
+        <h2>Your schedule</h2>
+        <div class="hours">
+          <label>Day starts <input name="start" value="09:00" required></label>
+          <label>Day ends <input name="end" value="17:00" required></label>
+        </div>
+        <label for="bookings">Busy times</label>
+        <span class="hint" id="booking-hint">One HH:MM-HH:MM range per line. Leave blank for an open day.</span>
+        <textarea id="bookings" name="bookings" rows="4" spellcheck="false" aria-describedby="booking-hint">09:30-10:15
+10:00-11:00
+13:00-14:00</textarea>
+        <label>Minimum gap in minutes <input name="minimum" type="number" value="45" min="1" step="1" required></label>
+        <div class="actions"><button type="submit">Find free time</button><button type="reset">Reset example</button></div>
+      </form>
+      <section class="results" aria-labelledby="results-title">
+        <h2 id="results-title">Available time</h2>
+        <p id="summary" role="status"></p>
+        <p id="error" role="alert" hidden></p>
+        <ol id="slots" aria-label="Available time ranges"></ol>
+        <noscript>Enable JavaScript to calculate your schedule in this browser.</noscript>
+      </section>
+    </div>
+    <footer><span>Your schedule stays in this browser.</span><a href="https://github.com/ArXNeoN/open-slots/blob/main/open_slots.py">Python CLI source</a></footer>
+  </main>
+</body>
+</html>
