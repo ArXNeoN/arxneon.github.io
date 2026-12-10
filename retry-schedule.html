@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate a capped exponential backoff schedule in your browser.">
+  <title>Retry Schedule | Mert K.</title>
+  <link rel="stylesheet" href="retry.css">
+  <script type="module" src="retry-demo.mjs"></script>
+</head>
+<body>
+  <header class="top"><a href="https://arxneon.github.io/#projects">Back to portfolio</a><a href="https://github.com/ArXNeoN/retry-schedule">View source</a></header>
+  <main>
+    <header class="intro">
+      <h1>Retry Schedule</h1>
+      <p>See when each attempt would start with capped exponential backoff. Compare the schedule against an optional deadline.</p>
+    </header>
+    <div class="layout">
+      <form id="planner">
+        <h2>Backoff settings</h2>
+        <label>Total attempts <input name="attempts" type="number" min="1" max="25" value="8" required></label>
+        <label>Initial wait (seconds) <input name="initial" type="number" min="1" max="86400" value="2" required></label>
+        <label>Maximum wait (seconds) <input name="cap" type="number" min="1" max="86400" value="16" required></label>
+        <label>Deadline (optional, seconds) <input name="deadline" type="number" min="0" max="604800" value="45"></label>
+        <div class="actions"><button type="submit">Calculate</button><button type="reset">Reset example</button></div>
+      </form>
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">Attempt timeline</h2>
+        <p id="summary" role="status"></p>
+        <table id="results" hidden aria-labelledby="result-title">
+          <thead><tr><th scope="col">Attempt</th><th scope="col">Wait</th><th scope="col">Starts at</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <noscript>Enable JavaScript to calculate a schedule.</noscript>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
